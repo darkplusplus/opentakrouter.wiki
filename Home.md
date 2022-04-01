@@ -4,4 +4,4 @@ An opensource router of cursor-on-target messages with support for ATAK.
 
 - Getting Started
 - Configuration
-- Releases
+- [Releases](https://github.com/darkplusplus/opentakrouter/releases)
