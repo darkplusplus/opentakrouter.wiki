@@ -19,7 +19,7 @@ $ sudo useradd --system --no-create-home --shell=/sbin/nologin otr
 
 **2. Download and deploy the latest release**
 
-Get the url for the latest [release](https://github.com/darkplusplus/opentakrouter/releases/latest). If you are deploying on an ARM chipset (like a Raspberry Pi) you will want to use the `linux-arm64` archive instead.
+Get the url for the [latest release](https://github.com/darkplusplus/opentakrouter/releases/latest). If you are deploying on an ARM chipset (like a Raspberry Pi) you will want to use the `linux-arm64` archive instead.
 
 ```shell
 $ curl -L -o /tmp/opentakrouter.tar.gz https://github.com/darkplusplus/opentakrouter/releases/download/v1.0.10/opentakrouter-v1.0.10-linux-x64.tar.gz
@@ -72,4 +72,28 @@ $ sudo systemctl start opentakrouter
 Or you may want to check the logs.
 ```shell
 $ sudo journalctl -u opentakrouter
+```
+
+## Running as a service under Windows
+
+**1. Download and deploy the latest release**
+
+Download the [latest release](https://github.com/darkplusplus/opentakrouter/releases/latest). Unzip it where you'd like to run it. For this configuration we're going to use `C:\opentakrouter`.
+
+**2. Configure**
+
+You may now edit your configuration at `C:\opentakrouter\opentakrouter.json`. You may want to reference the [configuration documentation](/darkplusplus/opentakrouter/wiki/Configuration).
+
+**3. Create and start the service**
+
+Open a command prompt as Administrator. Issue the command to create a service using a binary. You may want to reference some of the settings for service creation at https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create.
+
+```shell
+sc create opentakrouter bin="C:\opentakrouter\opentakrouter.exe" start="delayed-auto"
+sc start opentakrouter
+```
+
+Verify that the service is running. You can also try navigating to [http://localhost:8080](http://localhost:8080) if you are using the default configuration.
+```shell
+sc query opentakrouter
 ```
