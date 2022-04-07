@@ -7,6 +7,7 @@ This is the core server configuration.
 | Key | Default | Description |
 | :---        |    :----   |          :---- |
 | `data` | ./ | The location to store data. This location is used for the database and where certificates are generated |
+| `persist_messages` | true | Persist messages to the local database. Disabling this may improve throughput if the database is on a slow storage medium. |
 | `name` | hostname | This is the node name provided to the server. If not specified, the hostname will be used. |
 
 ## Section: `api`
