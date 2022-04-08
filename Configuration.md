@@ -29,7 +29,7 @@ This section controls the web sockets experience.
 | Key | Default | Description |
 | :---        |    :----   |          :---- |
 | `enabled` | true | Toggles the web sockets experience |
-| `port` | 8080 | The port to listen on |
+| `port` | 5000| The port to listen on |
 | `ssl` | false | Use SSL/TLS to secure the connection |
 | `cert` | server.p12 | The path to the certificate if using SSL |
 | `passphrase` | atakatak | The passphrase for the certificate |
@@ -45,7 +45,7 @@ This section controls the TCP endpoint for CoT traffic.
 | Key | Default | Description |
 | :---        |    :----   |          :---- |
 | `enabled` | true | Toggles the TCP CoT endpoint |
-| `port` | 8080 | The port to listen on |
+| `port` | 58087| The port to listen on |
 
 ### Section: `tls`
 
@@ -54,7 +54,7 @@ This section controls the TLS endpoint for CoT traffic.
 | Key | Default | Description |
 | :---        |    :----   |          :---- |
 | `enabled` | true | Toggles the TLS CoT endpoint |
-| `port` | 8080 | The port to listen on |
+| `port` | 58089| The port to listen on |
 | `cert` | server.p12 | The path to the certificate if using SSL |
 | `passphrase` | atakatak | The passphrase for the certificate |
 
@@ -70,7 +70,7 @@ This section lists peers for federation.
 ||| `receive` - Only receive events, do not retransmit |
 ||| `transmit` - Only retransmit events, ignore incoming events |
 | `address` | | The hostname or ip address of the peer |
-| `port` | 8080 | The port to listen on |
+| `port` | 8080 | The port to connect on |
 | `ssl` | false | Use SSL for the peer connection |
 | `cert` | server.p12 | The path to the certificate if using SSL |
 | `passphrase` | atakatak | The passphrase for the certificate |
